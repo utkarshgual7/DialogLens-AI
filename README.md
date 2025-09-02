@@ -1,5 +1,5 @@
 # DialogLens-AI
-# Conversational Analytics Dashboard — Architecture & Starter README
+# Conversational Analytics Dashboard
 # A lightweight dashboard to analyze player/chat conversations in real-time using sentiment analysis, entity extraction, and topic clustering.
 
 ---
