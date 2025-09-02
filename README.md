@@ -185,24 +185,3 @@ MIT
 
 * Author: `Utkarsh Gual` 
 
-```
-
----
-
-## 4) Next steps / recommended files to add immediately
-- `.env.example` (fill sensible defaults)
-- `docker-compose.yml` with 3 services: frontend, backend, redis/postgres
-- `data/sample_chat.jsonl` (100–500 synthetic messages)
-- `scripts/gen_synthetic_chat.py` to generate labeled examples
-- `backend/app/api/stream.py` — SSE endpoint for frontend live updates
-
-
----
-
-If you’d like, I can now:
-- generate the `docker-compose.yml` and `.env.example`, or
-- scaffold the `backend` `requirements.txt` + `app/main.py` and a minimal SSE endpoint, or
-- create the React frontend skeleton with a sample chart component.
-
-
-```
