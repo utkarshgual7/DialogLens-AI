@@ -61,13 +61,9 @@ conversational-analytics/
 Notes:
 
 * Keep `nlp_worker` separate so you can scale/replace it independently. Use Redis/RQ, Celery, or simple Pub/Sub depending on scale.
-* `backend/services` should expose a streaming endpoint (SSE or WebSocket) for the dashboard’s live updates.
+* `backend/services` should expose a streaming endpoint (SSE or WebSocket) for the dashboard's live updates.
 
 ---
-
-
-
-
 
 ## Demo
 - Live demo: _(add link if deployed)_
@@ -142,11 +138,17 @@ EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 * Topic clustering (embeddings + k-means / HDBSCAN)
 * Live dashboard with filters (region, VIP status, time range)
 * Alerting via Slack/Discord webhook for sentiment spikes
+* Full conversation pipeline with conversation-level metrics
+* Entity Recognition & Topic Tagging using spaCy and Hugging Face models
+* Vector Database for Search & Clustering using FAISS
 
-## API endpoints (examples)
+## API endpoints
 
-* `GET /api/health` — health check
-* `POST /api/ingest` — submit chat messages (bulk)
+* `GET /` — root endpoint
+* `GET /vector-stats` — get statistics about the vector database
+* `POST /ingest` — submit chat messages (bulk)
+* `GET /conversation/{conversation_id}` — get a full conversation with all messages and metrics
+* `GET /search?text={text}&k={k}` — search for messages similar to the provided text
 * `GET /api/sentiment?start=...&end=...` — aggregated sentiment time series
 * `GET /api/topics?limit=10` — top N topics
 * `GET /api/stream` — SSE stream of processed messages
@@ -172,6 +174,8 @@ EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 * Fine-tune a sentiment model on game-chat style data
 * Add real-time anomaly detection (seasonal-ESD)
 * Slack integration for triage channels
+* Support for Milvus as an alternative to FAISS
+* Integration with NeonDatabase as requested
 
 ## Contributing
 
@@ -183,5 +187,4 @@ MIT
 
 ## Contact
 
-* Author: `Utkarsh Gual` 
-
+* Author: `Utkarsh Gual`
